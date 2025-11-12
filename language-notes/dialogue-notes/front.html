@@ -1,0 +1,61 @@
+<!--==============================================================================
+ * Cloze Dialogue Cards
+ *
+ * Authentic Dialogue Display in Anki using randomized cloze cards
+ * by J. Hirsch | @DonCiervo
+ * Link to repo: github.com/immersive-flashcards/note-types
+ *
+ * Cloze Version - 1.3.5
+ *
+==============================================================================-->
+<div class="languagefromtags {{Tags}}">
+
+<div class="topbar"></div>
+<div class="flagbefore"></div>
+
+<fieldset class="ribbon"><legend></legend>
+<!--<div class="flaginline"></div>-->
+</fieldset>
+
+<div class="paper bkleft">
+
+{{#Prompt}}<div class="header caps">{{Prompt}}</div><br>{{/Prompt}}
+
+<div class="singleframed front">
+
+<div id="fields-output"></div>
+
+<div class="note-field" hidden>{{cloze:Sentence-1}}</div>
+<div class="note-field" hidden>{{cloze:Sentence-2}}</div>
+<div class="note-field" hidden>{{cloze:Sentence-3}}</div>
+</div>
+
+
+</div></div>
+
+
+
+<script> /*------------------------------------- CHOOSE RANDOM FIELD FOR SAME CLOZES ------*/
+/*Thanks to @hkr for the original idea on the forums */
+{
+  let fieldsContainer = document.getElementById("fields-output");
+
+  // Try ".field"s first - Resort to ".note-field"s if the former are empty
+  let fields = [...document.querySelectorAll(".field")];
+  if (!fields.length)
+    fields = [...document.querySelectorAll(".note-field")];
+
+  // Discard empty elements - create a randomIndex of fields and store the index
+  fields = fields.filter(field => field.textContent.trim() !== '');
+  let randomIndex = Math.floor(Math.random() * fields.length);
+  sessionStorage.setItem("randomIndex", randomIndex);
+
+  // Append the selected field to the container and set to visible
+  fieldsContainer.appendChild(fields[randomIndex]);
+  fields[randomIndex].hidden = false;
+  //window.front.appendChild(document.createTextNode("This card randomizes between " + fields.length + " clozes"));
+}
+</script>
+
+
+<div id="front"></div>
