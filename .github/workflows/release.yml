@@ -1,0 +1,50 @@
+name: Release Anki Note Types
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: "Release Note Types"
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Package Note Type Files
+        shell: bash
+        run: |
+          set -e
+          mkdir -p dist
+
+          for note in */*/; do
+            case "$note" in .github/*|dist/*) continue ;; esac
+
+            group="${note%%/*}"
+            name="${note%/}"; name="${name##*/}"
+
+            tmp="$(mktemp -d)"
+            cp "$note/front.html" "$tmp/front.html"
+            cp "$note/back.html"  "$tmp/back.html"
+            cp "$group/styling.css" "$tmp/styling.css"
+
+            tar -czf "dist/${group}-${name}.tar.gz" -C "$tmp" front.html back.html styling.css
+            rm -rf "$tmp"
+          done
+
+          # Fail if nothing was produced
+          ls dist/*.tar.gz >/dev/null 2>&1
+
+      - name: Upload as Assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.tar.gz
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
