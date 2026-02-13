@@ -1,0 +1,28 @@
+<!--==============================================================================
+ * Anki - Customizable Language Learning Note Type
+ * by Julian Hirsch | @DonCiervo
+==============================================================================-->
+
+{{#Phrase ➜ Translation (Reading Comprehension)}}
+
+<div class="languagefromtags {{Tags}}">
+
+<div class="topbar"></div>
+<div class="flagbefore"></div>
+
+<div class="ribbon"></div>
+
+<div class="paper bkcentered">
+
+<div class="doubleframed">{{Phrase}} {{#Audio}}&nbsp;{{Audio}}{{/Audio}}</div>
+
+</div>
+
+
+<script>
+  // AnkiMobile & AnkiDroid / Anki 2.1
+  var elem = document.querySelector(".soundLink, .replaybutton");
+  if (elem) { elem.click(); }
+</script>
+
+{{/Phrase ➜ Translation (Reading Comprehension)}}

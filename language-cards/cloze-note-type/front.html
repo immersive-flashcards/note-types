@@ -5,7 +5,7 @@
  * by J. Hirsch | @DonCiervo
  * Link to repo: github.com/immersive-flashcards/note-types
  *
- * Cloze Version - 1.3.5
+ * Cloze Version - 1.3.6
  *
 ==============================================================================-->
 <div class="languagefromtags {{Tags}}">
@@ -180,4 +180,34 @@ sessionStorage.setItem("inf", inf);
       span.textContent = "ne ";
     }
   });
+</script>
+
+<script> /*------------------------ Replace Arrow Symbols --------------*/
+(function () {
+  const replacements = {
+    "-->": "➜",
+    "<-->": "⟷",
+  };
+
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+
+  let node;
+  while ((node = walker.nextNode())) {
+    let text = node.nodeValue;
+    if (!text) continue;
+
+    // skip nodes that contain none of the keys
+    let changed = false;
+
+    // replace longer patterns first to avoid conflicts
+    for (const from of Object.keys(replacements).sort((a, b) => b.length - a.length)) {
+      if (text.includes(from)) {
+        text = text.split(from).join(replacements[from]);
+        changed = true;
+      }
+    }
+
+    if (changed) node.nodeValue = text;
+  }
+})();
 </script>
